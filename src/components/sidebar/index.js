@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react"
 import styled from "styled-components"
-import { Home, Settings, KeyRound, CalendarDays, Banknote, Scissors, BarChart2, FileText, Bell, BellRing, ListOrdered, HelpCircle, Megaphone, Clock, CalendarClock, MessageCircle, Users, Layers, TicketPercent, UserCog } from "lucide-react"
+import { Home, Settings, KeyRound, CalendarDays, Banknote, Scissors, BarChart2, FileText, Bell, BellRing, ListOrdered, HelpCircle, Megaphone, Clock, CalendarClock, MessageCircle, Users, Layers, TicketPercent, UserCog, UserPlus } from "lucide-react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { isMobile } from "../../util/util"
 import { isMobileApp } from "../../services/api"
@@ -11,6 +11,7 @@ import Cookies from "js-cookie"
 
 export const ADMIN_MENU_ITEMS = [
   { label: "Clientes", url: "/admin/clientes", icon: Users },
+  { label: "Convites de cadastro", url: "/admin/convites", icon: UserPlus },
   { label: "Planos", url: "/admin/planos", icon: Layers },
   { label: "Cupons de desconto", url: "/admin/cupons", icon: TicketPercent },
   { label: "Uso WhatsApp", url: "/admin/whatsapp", icon: MessageCircle },

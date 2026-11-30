@@ -36,6 +36,8 @@ import AdminPlans from './pages/AdminPlans';
 import AdminDiscountCodes from './pages/AdminDiscountCodes';
 import AdminPushMessages from './pages/AdminPushMessages';
 import AdminInvoices from './pages/AdminInvoices';
+import AdminInvites from './pages/AdminInvites';
+import Invite from './pages/Invite';
 import Professionals from './pages/Professionals';
 import NotFound from './pages/NotFound';
 import SessionGuard from './components/session-guard';
@@ -50,6 +52,7 @@ const router = createBrowserRouter([
     { path: '/login',             element: <Login /> },
     { path: '/esqueci-senha',     element: <ForgotPassword /> },
     { path: '/registro',          element: <Register /> },
+    { path: '/convite/:token',    element: <Invite /> },
     { path: '/termos-de-uso',     element: <TermosDeUso /> },
     // Área do cliente final (hífen no caminho: o link de empresa só aceita letras e números)
     { path: '/area-do-cliente',   element: <CustomerPanel /> },
@@ -79,6 +82,7 @@ const router = createBrowserRouter([
     { path: '/admin/cupons',      element: <AdminDiscountCodes /> },
     { path: '/admin/notificacoes', element: <AdminPushMessages /> },
     { path: '/admin/notas-fiscais', element: <AdminInvoices /> },
+    { path: '/admin/convites',    element: <AdminInvites /> },
     // Qualquer outro endereço (com mais de um trecho; os de um trecho caem em /:companyUrl)
     { path: '*',                  element: <NotFound /> },
   ],

@@ -181,6 +181,14 @@ export function hasConsented() {
   return localStorage.getItem(CONSENT_KEY) === 'accepted';
 }
 
+// Grava o aceite dos termos (pelo modal ou pela caixa de aceite do convite)
+export function recordConsent() {
+  try { localStorage.setItem(CONSENT_KEY, 'accepted'); } catch { /* sem storage: o modal pergunta de novo */ }
+  if (isMobileApp() && window.ReactNativeWebView) {
+    window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'TERMS_ACCEPTED' }));
+  }
+}
+
 /* ── Componente principal ──────────────────────────────── */
 export default function CookieConsent({ onAccept }) {
   const [visible, setVisible] = useState(false);
@@ -204,12 +212,8 @@ export default function CookieConsent({ onAccept }) {
   }, [visible]);
 
   const accept = () => {
-    localStorage.setItem(CONSENT_KEY, 'accepted');
+    recordConsent();
     setVisible(false);
-
-    if (isMobileApp() && window.ReactNativeWebView) {
-      window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'TERMS_ACCEPTED' }));
-    }
 
     if (onAccept) onAccept();
   };

@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { login } from '../services/endpoints/auth';
-import { getFeaturesByCompany } from '../services/endpoints/plans';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import Cookies from 'js-cookie';
-import { homePath, isAvailableLogin, markPanelSession, safeReturnPath, setSecureCookie } from '../util/auth';
-import { isMobileApp } from '../services/api';
+import { startPanelSession } from '../util/panelSession';
+import { homePath, isAvailableLogin, safeReturnPath } from '../util/auth';
 import styled from 'styled-components';
-import { format, parse } from 'date-fns';
 import CookieConsent, { hasConsented } from '../components/cookie-consent';
 
 const Page = styled.main`
@@ -301,42 +298,8 @@ function Login() {
     }
     login(userData)
       .then(async res => {
-        const token = res.data.token;
-        const expirationDate = parse(res.data.expirationDate, 'HH:mm:ss dd/MM/yyyy', new Date());
-        const companyUrl = res.data.companyUrl;
-
         if (res.status === 200) {
-          // Os cookies da sessão vencem junto com o token (60 min no navegador, 7 dias no app).
-          // Antes o navegador usava um prazo fixo de 3h contado do carregamento da página,
-          // que podia terminar antes ou bem depois do token.
-          const cookieExpiry = expirationDate;
-          // No navegador o token já chegou como cookie httpOnly (Set-Cookie do
-          // backend) — só o app mobile precisa do cookie legível por JS, pois
-          // monta o header Authorization manualmente.
-          if (isMobileApp()) {
-            setSecureCookie("token", token, { expires: cookieExpiry });
-          }
-          setSecureCookie("expirationDate", format(expirationDate, "yyyy-MM-dd'T'HH:mm:ss"), { expires: cookieExpiry });
-          setSecureCookie("userRole", res.data.role || "USER", { expires: cookieExpiry });
-          if (res.data.professionalId) {
-            setSecureCookie("professionalId", String(res.data.professionalId), { expires: cookieExpiry });
-          } else {
-            Cookies.remove("professionalId");
-          }
-
-          if (companyUrl) {
-            setSecureCookie("companyUrl", companyUrl, { expires: cookieExpiry });
-            try {
-              const featuresRes = await getFeaturesByCompany(companyUrl);
-              if (featuresRes.status === 200) {
-                setSecureCookie("companyFeatures", JSON.stringify(featuresRes.data), { expires: cookieExpiry });
-              }
-            } catch {
-              setSecureCookie("companyFeatures", "[]", { expires: cookieExpiry });
-            }
-          }
-
-          markPanelSession();
+          await startPanelSession(res.data);
           if (hasConsented()) {
             navigate(afterLoginPath(), { replace: true });
           } else {

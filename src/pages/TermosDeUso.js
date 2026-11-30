@@ -181,6 +181,7 @@ export default function TermosDeUso() {
           <li><strong>Dados de cobrança:</strong> e-mail e CPF ou CNPJ, usados exclusivamente para gerar as cobranças da assinatura na Stripe e emitir a nota fiscal de serviço (NFS-e) de cada mensalidade paga.</li>
           <li><strong>Dados dos clientes finais nos agendamentos:</strong> nome, telefone/WhatsApp, serviço e horário.</li>
           <li><strong>Conta do cliente final (área do cliente):</strong> nome, e-mail, telefone, senha (em hash irreversível) ou, no login com o Google, nome, e-mail e o identificador da conta Google. Guardamos também o histórico de agendamentos feitos com a conta.</li>
+          <li><strong>Cadastro por convite:</strong> quando nossa equipe prepara o cadastro, ela informa apenas os dados da empresa (nome, link, WhatsApp, Instagram, e-mail de cobrança e plano combinado) e envia um link de uso único, válido por 7 dias. CPF ou CNPJ, usuário e senha são preenchidos somente pelo próprio responsável. Registramos quem criou e enviou o convite e a data, a hora e o endereço IP de quem o aceitou, como comprovação do aceite destes termos.</li>
           <li><strong>Dados técnicos:</strong> registros de acesso e de envio de mensagens, mantidos para segurança, diagnóstico e controle de uso.</li>
         </Ul>
         <P>
